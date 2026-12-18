@@ -1,0 +1,216 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>About</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --length:1000px;
+            --button_color: lightblue;
+            --text_color: #000000;
+            --heading_bg: rgba(255, 255, 255, 0.65);
+            --heading_border: rgba(255, 255, 255, 0.8);
+            --p_bg: rgba(128, 128, 128, 0.4);
+            --p_border: rgba(128, 128, 128, 0.8);
+            --button_bg: #2b2b2b;
+            --button_text: #ffffff;
+            --button_border: 2px solid rgba(255, 255, 255, 0.2);
+            --button_hover_bg: #444444;
+        }
+        body.dark-mode {
+            --button_color: #121824;
+            --text_color: #ffffff;
+            --heading_bg: rgba(30, 41, 59, 0.85);
+            --heading_border: rgba(51, 65, 85, 0.8);
+            --p_bg: rgba(30, 41, 59, 0.6);
+            --p_border: rgba(71, 85, 105, 0.6);
+            --button_bg: #38bdf8;
+            --button_text: #0f172a;
+            --button_hover_bg: #7dd3fc;
+        }
+        body{
+            background-color: var(--button_color);
+            color: var(--text_color);
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            padding: 20px;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        .Theme_Button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--button_bg);
+            color: var(--button_text);
+            border: var(--button_border);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+        .Theme_Button:hover {
+            transform: translateY(2px);
+            background-color: var(--button_hover_bg);
+        }
+        .Pro_Cubers_button {
+            position: fixed;
+            top: 75px;
+            left: 20px;
+            background-color: var(--button_bg);
+            color: var(--button_text);
+            border: var(--button_border);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+        .Pro_Cubers_button:hover {
+            transform: translateY(2px);
+            background-color: var(--button_hover_bg);
+        }
+        .Tutorial_Button {
+            position: fixed;
+            top: 130px;
+            left: 20px;
+            background-color: var(--button_bg);
+            color: var(--button_text);
+            border: var(--button_border);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+        .Tutorial_Button:hover {
+            transform: translateY(2px);
+            background-color: var(--button_hover_bg);
+        }
+        .Home_Button {
+            position: fixed;
+            top: 185px;
+            left: 20px;
+            background-color: var(--button_bg);
+            color: var(--button_text);
+            border: var(--button_border);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+        .Home_Button:hover {
+            transform: translateY(2px);
+            background-color: var(--button_hover_bg);
+        }
+        #Snow_Particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 67;
+        }
+        h1 {
+            background-color: rgba(255, 255, 255, 0.65);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            max-width: var(--length);
+            margin: 20px auto;
+        }
+        p {
+            background-color: rgba(128, 128, 128, 0.4);
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 2px solid rgba(128, 128, 128, 0.8);
+            max-width: var(--length);
+            margin: 20px auto;
+        }
+        a {
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 0 10px 0;
+            padding: 10px 15px;
+            background-color: var(--sub_button_bg);
+            color: var(--sub_button_text);
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        a:hover {
+            background-color: var(--sub_button_hover_bg);
+            transform: translateY(2px);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="Snow_Particles"></canvas>
+    <button class="Theme_Button" id="Theme_Button"type="button" onclick="toggleTheme()"> 🌙 Dark Mode </button>
+    <button class="Pro_Cubers_button" type="button" onclick="GoToCubersPage()"> Pro Cubers </button>
+    <button class="Tutorial_Button" type="button" onclick="GoToTutorialsPage()"> Tutorials </button>
+    <button class="Home_Button" type="button" onclick="GoToHomePage()"> ⬅️ Back Home </button>
+    <h1> About </h1>
+    <p> Why did I make this website? </p>
+    <p> I made this website because I am participating in a coding event organized by hack club. I was not familiar with the HTML environment since I only use C#, so I thought I would give HTML a try. I am also a speedcuber, so I felt making a website related to speedcubing, and its history would be fun. I did not use AI to make this BTW. This website talks about the top 3 speedcubes in my opinion, and 5 of the greatest speedcubers in history, according to the general consensus. I will try to make future updates to this site later -- hack_club.unscathed760 </p>
+    <script src="https://randojs.com/1.0.0.js"></script>
+    <script>
+        
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            const button = document.getElementById('Theme_Button');
+            if (button) {
+                button.innerHTML = '☀️ Light Mode';
+            }
+        }
+        function toggleTheme() {
+            const body = document.body;
+            const button = document.getElementById('Theme_Button');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                button.innerHTML = '☀️ Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                button.innerHTML = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function GoToCubersPage() {
+            window.location.href = "ProCubers.html";
+        }
+        function GoToTutorialsPage(){
+            localStorage.setItem('Menu', '2');
+            window.location.href = "Tutorials.html";
+        }
+        function GoToHomePage(){
+            localStorage.setItem('Menu', '2');
+            window.location.href = "index.html";
+        }
+        const Canvas = document.getElementById('SnowParticles');
+        const Render = Canvas.getContext('2d');
+    </script>
+
+</body>
+</html>
