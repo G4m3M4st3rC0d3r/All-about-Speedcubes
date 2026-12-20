@@ -3,7 +3,6 @@
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="utf-8" />
-       <meta charset="utf-8" />
     <title>Top 3 Speed Cubes</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +121,15 @@
             transform: translateY(2px);
             background-color: var(--button_hover_bg);
         }
+        #Snow_Particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 67;
+        }
         h1, h2 {
             background-color: rgba(255, 255, 255, 0.65);
             padding: 15px 20px;
@@ -162,6 +170,7 @@
     </style>
 </head>
 <body>
+    <canvas id="Snow_Particles"></canvas>
     <button class="Theme_Button" id="Theme_Button" onclick="toggleTheme()">🌙 Dark Mode</button>
     <button class="About_Button" onclick="GoToAboutPage()"> About </button>
     <button class="Tutorial_Button" type="button" onclick="GoToTutorialsPage()"> Tutorials </button>
@@ -219,12 +228,56 @@
             }
         }
         function GoToAboutPage() {
+            localStorage.setItem('Menu', '3');
             window.location.href = "AboutPage.html";
         }
         function GoToTutorialsPage(){
             localStorage.setItem('Menu', '2');
             window.location.href = "Tutorials.html";
         }
+        const Canvas = document.getElementById('Snow_Particles');
+        const Render = Canvas.getContext('2d');
+
+        let Width = window.innerWidth;
+        let Height = window.innerHeight;
+        Canvas.width = Width;
+        Canvas.height = Height;
+        window.addEventListener('resize', () => {
+            Width = window.innerWidth;
+            Height = window.innerHeight;
+            Canvas.width = Width;
+            Canvas.height = Height;
+        });
+        const SnowFlakes = [];
+        const Snow_Flake_Count = 90;
+        for (let i = 0; i < Snow_Flake_Count; i++) {
+            SnowFlakes.push({
+                X: rando(0, Width),
+                Y: rando(0, Height),
+                radius: 2,
+                speedY: 0.8 + rando(2, 5),
+                drift: rando(1, 6),
+                opacity: (rando(5, 10)) / 10,
+            });
+        }
+        function SpawnSnow() {
+            Render.clearRect(0, 0, Width, Height);
+            for (const Flake of SnowFlakes) {
+                Flake.Y += Flake.speedY;
+                Flake.drift += 0.015;
+                Flake.X += Math.sin(Flake.drift) * 0.6;
+                if (Flake.Y > Height) {
+                    Flake.Y = -Flake.radius;
+                    Flake.X = rando(0, Width);
+                }
+                Render.beginPath();
+                Render.arc(Flake.X, Flake.Y, Flake.radius, 0, Math.PI * 2);
+                Render.fillStyle = `rgba(255, 255, 255, ${Flake.opacity})`;
+                Render.fill();
+            }
+            requestAnimationFrame(SpawnSnow);
+        }
+        SpawnSnow();
     </script>
 
 

@@ -20,9 +20,9 @@
             --button_text: #ffffff;
             --button_border: 2px solid rgba(255, 255, 255, 0.2);
             --button_hover_bg: #444444;
-            --sub_button_bg: #2b2b2b;
-            --sub_button_hover_bg: #444444;
-            --sub_button_text: #ffffff;
+            --sub_button_bg: #626161;
+            --sub_button_hover_bg: #777776;
+            --sub_button_text: #000000;
             --specs_button_text: #4EFD54;
         }
         body.dark-mode {
@@ -35,6 +35,9 @@
             --button_bg: #38bdf8;
             --button_text: #0f172a;
             --button_hover_bg: #7dd3fc;
+            --sub_button_bg: #2b2b2b;
+            --sub_button_hover_bg: #444444;
+            --sub_button_text: #ffffff;
         }
         body{
             background-color: var(--button_color);
@@ -161,6 +164,44 @@
             pointer-events: none;
             z-index: 67;
         }
+        .Santa_Container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 68;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .Santa_Image {
+            display: none;
+            width: 200px;
+            height: 150px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            user-select: none;
+        }
+        .Santa_Image:hover {
+            transform: translateY(6px);
+        }
+        .Santa_Text {
+            position: relative;
+            display: none;
+            background-color: var(--heading_bg);
+            color: var(--sub_button_text);
+            border: var(--heading_border);
+            border-radius: 12px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            max-width: 220px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
         h1, h2 {
             background-color: rgba(255, 255, 255, 0.65);
             padding: 15px 20px;
@@ -236,6 +277,13 @@
         <a href="https://speedcubeshop.com/products/fanxin-light-3x3-ultra-magnetic-ball-core-maglev-uv-coated" target="_blank"> Click here to check it out!</a>
         <p class="Specs_Panel"> Specs: 124 magnets, UV coated, MagLev, 55mm, 85g </p>
     </div>
+
+    <div class="Santa_Container">
+        <div class="Santa_Text">
+            "Ho-Ho, you found me. I better get going now."
+        </div>
+        <img src="Santa.png" class="Santa_Image" alt="Santa 2D image">
+    </div>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://randojs.com/1.0.0.js"></script>
     <script>
@@ -270,7 +318,7 @@
             window.location.href = "Tutorials.html";
         }
         function GoToAboutPage(){
-            localStorage.setItem('Menu', '2');
+            localStorage.setItem('Menu', '3');
             window.location.href = "AboutPage.html";
         }
 
@@ -281,6 +329,33 @@
                 panel.stop(true, true).slideToggle(300);
             });
         });
+
+        let SantaShow = 0;
+        let Santa_Text_Show = 0;
+        function Show_Santa_Text() {
+            if (Santa_Text_Show) {
+                return;
+            }
+            Santa_Text_Show = 1;
+            jQuery('.Santa_Text').slideDown(300);
+        }
+        function HideSanta() {
+            if (SantaShow) {
+                return;
+            }
+            SantaShow = 1;
+            jQuery('.Santa_Text').slideUp(300, function () {
+                jQuery('.Santa_Container').slideUp(400, function() {
+                    jQuery(this).remove();
+                });
+            });
+        }
+        jQuery(function () {
+            jQuery('.Santa_Image').delay(5000).slideDown(400);
+            jQuery('.Santa_Image').on('click', Show_Santa_Text);
+            jQuery('.Santa_Text').on('click', HideSanta);
+        });
+
 
         const Canvas = document.getElementById('Snow_Particles');
         const Render = Canvas.getContext('2d');
@@ -311,7 +386,7 @@
             for (const Flake of SnowFlakes) {
                 Flake.y += Flake.speedY;
                 Flake.drift += 0.15;
-                Flake.x += Math.sin(Flake.drift) * 0.6
+                Flake.x += Math.sin(Flake.drift) * 0.6;
                 if (Flake.y > Height) {
                     Flake.y = -Flake.radius;
                     Flake.x = rando(0, Width);
