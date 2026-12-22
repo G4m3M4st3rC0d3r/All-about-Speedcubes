@@ -20,6 +20,9 @@
             --button_text: #ffffff;
             --button_border: 2px solid rgba(255, 255, 255, 0.2);
             --button_hover_bg: #444444;
+            --sub_button_bg: #2b2b2b;
+            --sub_button_hover_bg: #444444;
+            --sub_button_text: #ffffff;
         }
         body.dark-mode {
             --button_color: #121824;
@@ -129,6 +132,44 @@
             pointer-events: none;
             z-index: 67;
         }
+        .SantaSans_Container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 68;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .SantaSans_Image {
+            display: none;
+            width: 110px;
+            height: 180px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            user-select: none;
+        }
+        .SantaSans_Image:hover {
+            transform: translateY(6px);
+        }
+        .SantaSans_Text {
+            position: relative;
+            display: none;
+            background-color: var(--heading_bg);
+            color: var(--sub_button_text);
+            border: var(--heading_border);
+            border-radius: 12px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            max-width: 220px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
         h1 {
             background-color: rgba(255, 255, 255, 0.65);
             padding: 15px 20px;
@@ -165,14 +206,21 @@
 </head>
 <body>
     <canvas id="Snow_Particles"></canvas>
-    <button class="Theme_Button" id="Theme_Button"type="button" onclick="toggleTheme()"> 🌙 Dark Mode </button>
+    <button class="Theme_Button" id="Theme_Button" type="button" onclick="toggleTheme()"> 🌙 Dark Mode </button>
     <button class="Pro_Cubers_button" type="button" onclick="GoToCubersPage()"> Pro Cubers </button>
     <button class="Tutorial_Button" type="button" onclick="GoToTutorialsPage()"> Tutorials </button>
     <button class="Home_Button" type="button" onclick="GoToHomePage()"> ⬅️ Back Home </button>
     <h1> About </h1>
     <p> Why did I make this website? </p>
     <p> I made this website because I am participating in a coding event organized by hack club. I was not familiar with the HTML environment since I only use C#, so I thought I would give HTML a try. I am also a speedcuber, so I felt making a website related to speedcubing, and its history would be fun. I did not use AI to make this BTW. This website talks about the top 3 speedcubes in my opinion, and 5 of the greatest speedcubers in history, according to the general consensus. I will try to make future updates to this site later -- hack_club.unscathed760 </p>
+    
+    <div class="SantaSans_Container">
+        <div class="SantaSans_Text"></div>
+        <img src="SantaSans.png" class="SantaSans_Image" alt="Christmas Sans Image">
+    </div>
+
     <script src="https://randojs.com/1.0.0.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
         
         if (localStorage.getItem('theme') === 'dark') {
@@ -198,6 +246,7 @@
         }
 
         function GoToCubersPage() {
+            localStorage.setItem('Menu', '1');
             window.location.href = "ProCubers.html";
         }
         function GoToTutorialsPage(){
@@ -205,11 +254,114 @@
             window.location.href = "Tutorials.html";
         }
         function GoToHomePage(){
-            localStorage.setItem('Menu', '2');
+            localStorage.setItem('Menu', '0');
             window.location.href = "index.html";
         }
-        const Canvas = document.getElementById('SnowParticles');
+
+        let SantaSans_Show = 0;
+        let SantaSans_Text_Show = 0;
+        let SantaSans_Show_Timer = null;
+        const SantaSans_Reply = "Ho-Ho, you found me. I better get going now.";
+        const SantaSans_Audio_Sound = new Audio('Sans_Speech_Cropped.mp3');
+
+        function Play_SantaSans_Text_Audio() {
+            const grit = SantaSans_Audio_Sound.cloneNode();
+            grit.volume = 0.25;
+            grit.playbackRate = 0.96;
+            grit.play().catch(function() {});
+        }
+        function Print_SantaSans_Text(idx) {
+            if (idx < SantaSans_Reply.length) {
+                const char = SantaSans_Reply[idx];
+                jQuery('.SantaSans_Text').append(char);
+                if (char !== ' ' && char !== '.' && char !== ',' && char !== '"') {
+                    Play_SantaSans_Text_Audio();
+                }
+                setTimeout(function() {
+                    Print_SantaSans_Text(idx + 1);
+                }, 55);
+            } else {
+                SantaSans_Show_Timer = setTimeout(function() {
+                    HideSantaSans();
+                }, 3000);
+            }
+        }
+
+        function Show_SantaSans_Text() {
+            if (SantaSans_Text_Show || SantaSans_Show) {
+                return;
+            }
+            SantaSans_Text_Show = 1;
+            jQuery('.SantaSans_Text').empty().slideDown(300, function() {
+                Print_SantaSans_Text(0);
+            });
+        }
+
+        function HideSantaSans() {
+            if (!SantaSans_Text_Show || SantaSans_Show) {
+                return;
+            }
+            SantaSans_Show = 1;
+            clearTimeout(SantaSans_Show_Timer);
+            jQuery('.SantaSans_Text').slideUp(300, function () {
+                jQuery('.SantaSans_Container').slideUp(400, function () {
+                    jQuery(this).remove();
+                    localStorage.setItem('Santa_Appeared', '1');
+                });
+            });
+        }
+        jQuery(function() {
+            if (localStorage.getItem('Santa_Appeared') === '1') {
+                jQuery('.SantaSans_Container').remove();
+                return;
+            }
+            jQuery('.SantaSans_Image').delay(5000).slideDown(400);
+            jQuery('.SantaSans_Image').on('click', Show_SantaSans_Text);
+        });
+
+        const Canvas = document.getElementById('Snow_Particles');
         const Render = Canvas.getContext('2d');
+
+        let Width = window.innerWidth;
+        let Height = window.innerHeight;
+        Canvas.width = Width;
+        Canvas.height = Height;
+        window.addEventListener('resize', () => {
+            Width = window.innerWidth;
+            Height = window.innerHeight;
+            Canvas.width = Width;
+            Canvas.height = Height;
+        });
+        const SnowFlakes = [];
+        const Snow_Flake_Count = 90;
+        for (let i = 0; i < Snow_Flake_Count; i++) {
+            SnowFlakes.push({
+                X: rando(0, Width),
+                Y: rando(0, Height),
+                radius: 2,
+                speedY: 0.8 + rando(2, 5),
+                drift: rando(1, 6),
+                opacity: (rando(5, 10)) / 10,
+            });
+        }
+        function SpawnSnow() {
+            Render.clearRect(0, 0, Width, Height);
+            for (const Flake of SnowFlakes) {
+                Flake.Y += Flake.speedY;
+                Flake.drift += 0.015;
+                Flake.X += Math.sin(Flake.drift) * 0.6;
+                if (Flake.Y > Height) {
+                    Flake.Y = -Flake.radius;
+                    Flake.X = rando(0, Width);
+                }
+                Render.beginPath();
+                Render.arc(Flake.X, Flake.Y, Flake.radius, 0, Math.PI * 2);
+                Render.fillStyle = `rgba(255, 255, 255, ${Flake.opacity})`;
+                Render.fill();
+            }
+            requestAnimationFrame(SpawnSnow);
+        }
+        SpawnSnow();
     </script>
 
 </body>

@@ -164,7 +164,7 @@
             pointer-events: none;
             z-index: 67;
         }
-        .Santa_Container {
+        .SantaSans_Container {
             position: fixed;
             bottom: 20px;
             right: 20px;
@@ -176,18 +176,18 @@
             font-size: 14px;
             font-weight: 600;
         }
-        .Santa_Image {
+        .SantaSans_Image {
             display: none;
-            width: 200px;
-            height: 150px;
+            width: 110px;
+            height: 180px;
             cursor: pointer;
             transition: transform 0.2s ease;
             user-select: none;
         }
-        .Santa_Image:hover {
+        .SantaSans_Image:hover {
             transform: translateY(6px);
         }
-        .Santa_Text {
+        .SantaSans_Text {
             position: relative;
             display: none;
             background-color: var(--heading_bg);
@@ -278,11 +278,9 @@
         <p class="Specs_Panel"> Specs: 124 magnets, UV coated, MagLev, 55mm, 85g </p>
     </div>
 
-    <div class="Santa_Container">
-        <div class="Santa_Text">
-            "Ho-Ho, you found me. I better get going now."
-        </div>
-        <img src="Santa.png" class="Santa_Image" alt="Santa 2D image">
+    <div class="SantaSans_Container">
+        <div class="SantaSans_Text"></div>
+        <img src="SantaSans.png" class="SantaSans_Image" alt="Christmas Sans Image">
     </div>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://randojs.com/1.0.0.js"></script>
@@ -330,30 +328,68 @@
             });
         });
 
-        let SantaShow = 0;
-        let Santa_Text_Show = 0;
-        function Show_Santa_Text() {
-            if (Santa_Text_Show) {
-                return;
-            }
-            Santa_Text_Show = 1;
-            jQuery('.Santa_Text').slideDown(300);
+        let SantaSans_Show = 0;
+        let SantaSans_Text_Show = 0;
+        let SantaSans_Show_Timer = null;
+
+        const SantaSans_Reply = "Ho-Ho, you found me. I better get going now.";
+        const SantaSans_Audio_Sound = new Audio('Sans_Speech_Cropped.mp3');
+        
+        function Play_SantaSans_Text_Audio() {
+            const grit = SantaSans_Audio_Sound.cloneNode();
+            grit.volume = 0.25;
+            grit.playbackRate = 0.96;
+            grit.play().catch(function() {});
         }
-        function HideSanta() {
-            if (SantaShow) {
+
+        function Print_SantaSans_Text(idx) {
+            if (idx < SantaSans_Reply.length) {
+                const char = SantaSans_Reply[idx];
+                jQuery('.SantaSans_Text').append(char);
+                if (char !== ' ' && char !== '.' && char !== ',' && char !== '"') {
+                    Play_SantaSans_Text_Audio();
+                }
+                setTimeout(function() {
+                    Print_SantaSans_Text(idx + 1);
+                }, 55);
+            } else {
+                SantaSans_Show_Timer = setTimeout(function() {
+                    HideSantaSans();
+                }, 3000);
+            }
+        }
+
+
+        function Show_SantaSans_Text() {
+            if (SantaSans_Text_Show || SantaSans_Show) {
                 return;
             }
-            SantaShow = 1;
-            jQuery('.Santa_Text').slideUp(300, function () {
-                jQuery('.Santa_Container').slideUp(400, function() {
+            SantaSans_Text_Show = 1;
+            jQuery('.SantaSans_Text').empty().slideDown(300, function() {
+                Print_SantaSans_Text(0);
+            });
+        }
+
+        function HideSantaSans() {
+            if (!SantaSans_Text_Show || SantaSans_Show) {
+                return;
+            }
+            SantaSans_Show = 1;
+            clearTimeout(SantaSans_Show_Timer);
+            jQuery('.SantaSans_Text').slideUp(300, function () {
+                jQuery('.SantaSans_Container').slideUp(400, function () {
                     jQuery(this).remove();
+                    localStorage.setItem('Santa_Appeared', '1');
                 });
             });
         }
-        jQuery(function () {
-            jQuery('.Santa_Image').delay(5000).slideDown(400);
-            jQuery('.Santa_Image').on('click', Show_Santa_Text);
-            jQuery('.Santa_Text').on('click', HideSanta);
+        jQuery(function() {
+            if (localStorage.getItem('Santa_Appeared') === '1') {
+                jQuery('.SantaSans_Container').remove();
+                return;
+            }
+            jQuery('.SantaSans_Image').delay(5000).slideDown(400);
+            jQuery('.SantaSans_Image').on('click', Show_SantaSans_Text);
         });
 
 

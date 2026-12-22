@@ -135,6 +135,44 @@
             pointer-events: none;
             z-index: 9999;
         }
+        .SantaSans_Container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 68;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .SantaSans_Image {
+            display: none;
+            width: 110px;
+            height: 180px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            user-select: none;
+        }
+        .SantaSans_Image:hover {
+            transform: translateY(6px);
+        }
+        .SantaSans_Text {
+            position: relative;
+            display: none;
+            background-color: var(--heading_bg);
+            color: var(--sub_button_text);
+            border: var(--heading_border);
+            border-radius: 12px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            max-width: 220px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
         h1, h2 {
             background-color: var(--header_bg);
             padding: 15px 20px;
@@ -197,10 +235,16 @@
 
     <h2> ZZ </h2>
     <img src="zzmethod.png" alt="JPERM's Guide To ZZ" width="550">
-    <p> This tutorial is made by, you already knew, J PERM. ZZ might not be as fast as CFOP, or common (with barely 2% of the speedcuibing community using it), but it is still pretty efficient and quick. Learning CFOP before watching tutorial could come in handy </p>
+    <p> This tutorial is made by, you already knew, J PERM. ZZ might not be as fast as CFOP, or common (with barely 2% of the speedcubing community using it), but it is still pretty efficient and quick. Learning CFOP before watching the tutorial could come in handy </p>
     <a href="https://youtu.be/iNSUBnWaRxo" target="_blank"> Click to check out the tutorial </a>
 
+    <div class="SantaSans_Container">
+        <div class="SantaSans_Text"></div>
+        <img src="SantaSans.png" class="SantaSans_Image" alt="Christmas Sans Image">
+    </div>
+
     <script src="https://randojs.com/1.0.0.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
         
         if (localStorage.getItem('theme') === 'dark') {
@@ -226,15 +270,81 @@
         }
 
         function GoToCubersPage() {
+            localStorage.setItem('Menu', '1');
             window.location.href = "ProCubers.html";
         }
         function GoToAboutPage() {
+            localStorage.setItem('Menu', '3');
             window.location.href = "AboutPage.html";
         }
         function GoToHomePage() {
             localStorage.setItem('Menu', '0');
             window.location.href = "index.html";
         }
+
+        let SantaSans_Show = 0;
+        let SantaSans_Text_Show = 0;
+        let SantaSans_Show_Timer = null;
+
+        const SantaSans_Reply = "Ho-Ho, you found me. I better get going now.";
+        const SantaSans_Audio_Sound = new Audio('Sans_Speech_Cropped.mp3');
+        
+        function Play_SantaSans_Text_Audio() {
+            const grit = SantaSans_Audio_Sound.cloneNode();
+            grit.volume = 0.25;
+            grit.playbackRate = 0.96;
+            grit.play().catch(function() {});
+        }
+
+        function Print_SantaSans_Text(idx) {
+            if (idx < SantaSans_Reply.length) {
+                const char = SantaSans_Reply[idx];
+                jQuery('.SantaSans_Text').append(char);
+                if (char !== ' ' && char !== '.' && char !== ',' && char !== '"') {
+                    Play_SantaSans_Text_Audio();
+                }
+                setTimeout(function() {
+                    Print_SantaSans_Text(idx + 1);
+                }, 55);
+            } else {
+                SantaSans_Show_Timer = setTimeout(function() {
+                    HideSantaSans();
+                }, 3000);
+            }
+        }
+
+
+        function Show_SantaSans_Text() {
+            if (SantaSans_Text_Show || SantaSans_Show) {
+                return;
+            }
+            SantaSans_Text_Show = 1;
+            jQuery('.SantaSans_Text').empty().slideDown(300, function() {
+                Print_SantaSans_Text(0);
+            });
+        }
+
+        function HideSantaSans() {
+            if (!SantaSans_Text_Show || SantaSans_Show) {
+                return;
+            }
+            SantaSans_Show = 1;
+            clearTimeout(SantaSans_Show_Timer);
+            jQuery('.SantaSans_Text').slideUp(300, function () {
+                jQuery('.SantaSans_Container').slideUp(400, function () {
+                    jQuery(this).remove();
+                    localStorage.setItem('Santa_Appeared', '1');
+                });
+            });
+        }
+        jQuery(function() {
+            if (localStorage.getItem('Santa_Appeared') === '1') {
+                jQuery('.SantaSans_Container').remove();
+                return;
+            }
+            jQuery('.SantaSans_Image').delay(5000).slideDown(400);
+            jQuery('.SantaSans_Image').on('click', Show_SantaSans_Text);
+        });
 
         const Canvas = document.getElementById('SnowParticles');
         const Render = Canvas.getContext('2d');
