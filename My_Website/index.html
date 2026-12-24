@@ -20,10 +20,11 @@
             --button_text: #ffffff;
             --button_border: 2px solid rgba(255, 255, 255, 0.2);
             --button_hover_bg: #444444;
-            --sub_button_bg: #626161;
-            --sub_button_hover_bg: #777776;
+            --sub_button_bg: #8b8b8b;
+            --sub_button_hover_bg: #818180;
             --sub_button_text: #000000;
             --specs_button_text: #4EFD54;
+            --box_shadow: 0 4px 12px 2px rgba(0, 0, 0, 0.45);
         }
         body.dark-mode {
             --button_color: #121824;
@@ -35,6 +36,7 @@
             --button_bg: #38bdf8;
             --button_text: #0f172a;
             --button_hover_bg: #7dd3fc;
+            --button_border: 2px solid rgba(0, 64, 86, 0.2);
             --sub_button_bg: #2b2b2b;
             --sub_button_hover_bg: #444444;
             --sub_button_text: #ffffff;
@@ -60,8 +62,9 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: var(--box_shadow);
             transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+            z-index: 68;
         }
 
         .theme_button:hover {
@@ -81,8 +84,9 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: var(--box_shadow);
             transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+            z-index: 68;
         }
         .Pro_Cubers_button:hover {
             transform: translateY(2px);
@@ -100,6 +104,7 @@
             font-family: 'Poppins', sans-serif;
             font-size: 16px;
             cursor: pointer;
+            box-shadow: var(--box_shadow);
             transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
         }
         .SpecsButton:hover {
@@ -114,6 +119,7 @@
             font-family: 'Poppins', sans-serif;
             background-color: #333333;
             color: var(--specs_button_text);
+            box-shadow: var(--box_shadow);
         }
         .Tutorial_Button {
             position: fixed;
@@ -128,8 +134,9 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: var(--box_shadow);
             transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+            z-index: 68;
         }
         .Tutorial_Button:hover {
             transform: translateY(2px);
@@ -148,8 +155,9 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: var(--box_shadow);
             transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+            z-index: 68;
         }
         .About_Button:hover {
             transform: translateY(2px);
@@ -197,7 +205,7 @@
             padding: 10px 15px;
             margin-bottom: 10px;
             max-width: 220px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: var(--box_shadow);
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -209,6 +217,8 @@
             border: 2px solid rgba(255, 255, 255, 0.8);
             max-width: var(--length);
             margin: 20px auto;
+            box-shadow: var(--box_shadow);
+
         }
         p {
             background-color: rgba(128, 128, 128, 0.4);
@@ -217,6 +227,7 @@
             border: 2px solid rgba(128, 128, 128, 0.8);
             max-width: var(--length);
             margin: 20px auto;
+            box-shadow: var(--box_shadow);
         }
         a {
             display: inline-block;
@@ -228,7 +239,8 @@
             text-decoration: none;
             font-size: 16px;
             border-radius: 8px;
-            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: var(--box_shadow);
+            transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
         }
         a:hover {
             background-color: var(--sub_button_hover_bg);
